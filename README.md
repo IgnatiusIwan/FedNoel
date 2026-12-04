@@ -15,4 +15,13 @@ The content of this repository will be made publicly available once the associat
 - PyTorch 
 - NumPy
 - CUDA 
-- cuDNN 
+- cuDNN
+- scikit-learn, SciPy
+- pandas
+
+
+## Run
+```
+python main.py --algorithm proposed --dataset usc_had   
+```
+
