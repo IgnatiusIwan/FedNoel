@@ -53,6 +53,7 @@ class RegularDataset(torch.utils.data.Dataset):
         # TODO: find a nice way to generalize the output list
         if self.idx_list is not None and self.mask is not None:
             idx = self.idx_list[idx]
+            mask = self.mask[idx]
             return data, label, mask, idx
         elif self.mask is not None:
             mask = self.mask[idx]
@@ -869,7 +870,7 @@ class Client():
                 # assign the final prediction, if above threshold, use model prediction, else use current pseudo label
                 final_prediction[idx_true,:] = prediction_normalized[mask,:].cpu().detach()
                 one_hot_label = F.one_hot(data_label.long(), num_classes=self.client_config["n_class"]).float()
-                final_prediction[idx_false,:] = one_hot_label[~mask,:].cpu().detach()
+                final_prediction[idx_false,:] = one_hot_label[~mask.cpu(),:].cpu().detach()
 
                 model_confidence[idx,:] = prediction_normalized.cpu().detach()
 

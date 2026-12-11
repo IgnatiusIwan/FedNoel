@@ -2,3 +2,5 @@ logs/
 dataset/
 __pycache__
 backup/
+test_run.py
+test.sh
